@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook 4 Pilares - Transforma o teu Instagram numa Máquina de Clientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --pink: #F8BBD0;
+            --dark-pink: #F48FB1;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Animated Background */
+        .animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; animation: float 20s infinite ease-in-out; }
+        .blob-1 { width: 600px; height: 600px; background: var(--pink); top: -200px; right: -100px; animation-delay: 0s; }
+        .blob-2 { width: 500px; height: 500px; background: var(--dark-pink); bottom: -150px; left: -100px; animation-delay: 7s; }
+        .blob-3 { width: 400px; height: 400px; background: var(--pink); top: 50%; left: 50%; animation-delay: 14s; }
+
+        @keyframes float { 0%,100%{transform:translate(0,0)scale(1);} 33%{transform:translate(100px,-100px)scale(1.1);} 66%{transform:translate(-100px,100px)scale(0.9);} }
+
+        /* Hero Section */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 120px 0 80px 0; }
+        .hero-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; }
+        .hero-text h1 { font-size: 4.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 30px; letter-spacing: -2px; background: linear-gradient(135deg, var(--white) 0%, var(--pink) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text .subtitle { font-size: 1.6rem; font-weight: 300; color: rgba(255,255,255,0.8); margin-bottom: 50px; line-height: 1.7; }
+
+        .cta-primary { display: inline-flex; align-items: center; gap: 15px; background: linear-gradient(135deg, var(--pink) 0%, var(--dark-pink) 100%); color: var(--black); padding: 25px 60px; font-size: 1.3rem; font-weight: 800; text-decoration: none; border-radius: 50px; transition: all 0.4s ease; }
+        .cta-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 30px 80px rgba(248, 187, 208, 0.6); }
+
+        .trust-icons { display: flex; gap: 40px; margin-top: 50px; }
+        .trust-item { display: flex; align-items: center; gap: 12px; font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 600; }
+        .trust-item::before { content: '✓'; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: var(--pink); color: var(--black); border-radius: 50%; font-weight: 900; }
+
+        .hero-visual .hero-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(248,187,208,0.2); border-radius: 30px; padding: 60px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; }
+        .stat-number { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, var(--pink) 0%, var(--white) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { font-size: 0.95rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+        section { padding: 120px 0; position: relative; z-index: 1; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-label { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; color: var(--pink); margin-bottom: 20px; }
+        .section-title { font-size: 3.5rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
+        .section-subtitle { font-size: 1.3rem; color: rgba(255,255,255,0.6); font-weight: 300; max-width: 700px; margin: 0 auto; }
+
+        .target-grid, .benefits-grid, .pillars-grid, .testimonials-grid, .bonus-grid { display: grid; gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .target-grid { grid-template-columns: repeat(2,1fr); }
+        .benefits-grid { grid-template-columns: repeat(4,1fr); }
+        .pillars-grid { grid-template-columns: repeat(2,1fr); }
+        .testimonials-grid { grid-template-columns: repeat(3,1fr); }
+        .bonus-grid { grid-template-columns: repeat(2,1fr); }
+
+        .target-card, .benefit-card, .pillar-card, .testimonial-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border-radius: 20px; padding: 40px; border: 1px solid rgba(248,187,208,0.2); }
+
+        .current-price { font-size: 6rem; font-weight: 900; background: linear-gradient(135deg, var(--pink) 0%, var(--white) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+            .hero-text h1 { font-size: 3rem; }
+            .benefits-grid, .pillars-grid, .testimonials-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .hero-text h1 { font-size: 2rem !important; line-height: 1.3 !important; }
+            .hero-text .subtitle { font-size: 1rem !important; }
+            .cta-primary { padding: 18px 40px !important; font-size: 1rem !important; }
+            .trust-icons { flex-direction: column; gap: 10px !important; align-items: center; }
+            .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 20px !important; }
+            .section-title { font-size: 1.8rem !important; }
+            .section-subtitle { font-size: 1rem !important; }
+            .target-grid, .benefits-grid, .pillars-grid, .testimonials-grid, .bonus-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+            .benefit-card, .pillar-card, .testimonial-card, .target-card { padding: 25px 20px !important; }
+            .pillar-card h3 { font-size: 1.4rem !important; }
+            .pillar-card p { font-size: 1rem !important; }
+            .current-price { font-size: 2.8rem !important; }
+        }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '792545796852035'); 
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=792545796852035&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Transforma o teu Instagram numa máquina de clientes em 30 dias</h1>
+                    <p class="subtitle">O método premium que organiza o teu negócio digital, revela a tua verdadeira rentabilidade e faz o teu perfil vender enquanto vives.</p>
+                    <a href="https://pay.hotmart.com/G101674293M" 
+                       class="cta-primary"
+                       target="_blank" rel="noopener noreferrer"
+                       onclick="if(window.fbq){fbq('track','InitiateCheckout');}">
+                       <span>Quero o Método Agora</span> →
+                    </a>
+                    <div class="trust-icons">
+                        <div class="trust-item">Compra 100% Segura</div>
+                        <div class="trust-item">Entrega Imediata</div>
+                        <div class="trust-item">Garantia 7 Dias</div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="stats-grid">
+                            <div><div class="stat-number">30</div><div class="stat-label">Dias</div></div>
+                            <div><div class="stat-number">4</div><div class="stat-label">Pilares</div></div>
+                            <div><div class="stat-number">100%</div><div class="stat-label">Prático</div></div>
+                            <div><div class="stat-number">€77</div><div class="stat-label">Investimento</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Para Quem É</div>
+                <h2 class="section-title">Reconheces-te?</h2>
+            </div>
+            <div class="target-grid">
+                <div class="target-card">📱 Publicas todos os dias mas não vês vendas.</div>
+                <div class="target-card">🎯 O teu perfil parece mais hobby que negócio.</div>
+                <div class="target-card">💶 Não sabes quanto realmente ganhas.</div>
+                <div class="target-card">⏰ Trabalhas muito sem retorno.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Transformação</div>
+                <h2 class="section-title">O que vais conquistar</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">✨ Autoridade Premium</div>
+                <div class="benefit-card">📅 Plano Estratégico</div>
+                <div class="benefit-card">💶 Clareza Financeira</div>
+                <div class="benefit-card">🌸 Equilíbrio</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Os 4 Pilares</h2>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-card">🎯 Pilar 1 – Estratégia</div>
+                <div class="pillar-card">👁️ Pilar 2 – Visual</div>
+                <div class="pillar-card">💶 Pilar 3 – Contabilidade</div>
+                <div class="pillar-card">💖 Pilar 4 – Bem-estar</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta -->
+    <section id="oferta">
+        <div class="container" style="text-align:center;">
+            <div class="section-header">
+                <h2 class="section-title">Oferta Especial</h2>
+            </div>
+            <div class="current-price">€77</div>
+            <a href="https://pay.hotmart.com/G101674293M" 
+               class="cta-primary"
+               target="_blank" rel="noopener noreferrer"
+               onclick="if(window.fbq){fbq('track','InitiateCheckout');}">
+               Quero já
+            </a>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" style="text-align:center;">
+        <div class="container">
+            <h2>Estás pronta para a transformação?</h2>
+            <p>Junta-te às centenas de mulheres que já escolheram investir no seu futuro</p>
+            <a href="https://pay.hotmart.com/G101674293M" 
+               class="cta-primary"
+               target="_blank" rel="noopener noreferrer"
+               onclick="if(window.fbq){fbq('track','InitiateCheckout');}">
+               Sim, Quero Transformar o Meu Negócio →
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating CTA -->
+    <div class="floating-cta" id="floatingCta" style="text-align:center; padding:40px;">
+        <a href="https://pay.hotmart.com/G101674293M" 
+           class="cta-primary"
+           target="_blank" rel="noopener noreferrer"
+           onclick="if(window.fbq){fbq('track','InitiateCheckout');}">
+           Quero o Método (€77)
+        </a>
+    </div>
+</body>
+</html>
